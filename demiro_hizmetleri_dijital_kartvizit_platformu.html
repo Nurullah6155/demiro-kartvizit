@@ -842,12 +842,16 @@
 
         // Sayfa açılışında URL parametresine (?kisi=nurullah veya ?kisi=hamdi / #nurullah) göre doğru kişiyi aç
         function initProfileFromURL() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const kisiParam = (urlParams.get('kisi') || urlParams.get('p') || window.location.hash.replace('#', '')).toLowerCase();
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const kisiParam = (urlParams.get('kisi') || urlParams.get('p') || window.location.hash.replace('#', '')).toLowerCase();
 
-            if (kisiParam === 'nurullah' || kisiParam === 'muhendis') {
-                switchProfile('nurullah', false);
-            } else {
+                if (kisiParam === 'nurullah' || kisiParam === 'muhendis') {
+                    switchProfile('nurullah', false);
+                } else {
+                    switchProfile('hamdi', false);
+                }
+            } catch (e) {
                 switchProfile('hamdi', false);
             }
         }
@@ -861,23 +865,25 @@
             const toHamdiBtn = document.getElementById('switchToHamdiBtn');
             const toast = document.getElementById('toast');
 
+            if (!hamdiSection || !nurullahSection) return;
+
             if (profile === 'nurullah') {
                 hamdiSection.classList.add('hidden');
                 nurullahSection.classList.remove('hidden');
-                toNurullahBtn.classList.add('hidden');
-                toHamdiBtn.classList.remove('hidden');
+                if (toNurullahBtn) toNurullahBtn.classList.add('hidden');
+                if (toHamdiBtn) toHamdiBtn.classList.remove('hidden');
                 document.title = 'Demiro Elektrik ve Mühendislik - Nurullah Demiro';
-                toast.className = 'fixed bottom-6 bg-black text-cyan-300 border border-cyan-400 font-extrabold text-xs px-6 py-3 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-2';
+                if (toast) toast.className = 'fixed bottom-6 bg-black text-cyan-300 border border-cyan-400 font-extrabold text-xs px-6 py-3 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-2';
             } else {
                 nurullahSection.classList.add('hidden');
                 hamdiSection.classList.remove('hidden');
-                toHamdiBtn.classList.add('hidden');
-                toNurullahBtn.classList.remove('hidden');
+                if (toHamdiBtn) toHamdiBtn.classList.add('hidden');
+                if (toNurullahBtn) toNurullahBtn.classList.remove('hidden');
                 document.title = 'Demiro Elektrik & Su - Hamdi Demiro';
-                toast.className = 'fixed bottom-6 bg-black text-[#fcf6ba] border border-[#bf953f] font-extrabold text-xs px-6 py-3 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-2';
+                if (toast) toast.className = 'fixed bottom-6 bg-black text-[#fcf6ba] border border-[#bf953f] font-extrabold text-xs px-6 py-3 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-2';
             }
 
-            // URL'yi sayfa yenilenmeden güncelle (Böylece adres çubuğundaki link doğrudan o kişiye ait olur)
+            // URL'yi sayfa yenilenmeden güncelle
             if (updateURL && window.history && window.history.replaceState) {
                 try {
                     const newUrl = new URL(window.location.href);
@@ -892,12 +898,15 @@
         // 3D Kart Çevirme
         function flipCard(container) {
             const card = container.querySelector('.card');
-            card.style.transform = card.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+            if (card) {
+                card.style.transform = card.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+            }
         }
 
         // Vektörel Logo İndirme
         function downloadLogoSVG(svgId, filename) {
             const svgElement = document.getElementById(svgId);
+            if (!svgElement) return;
             const clone = svgElement.cloneNode(true);
             clone.setAttribute('viewBox', '0 0 1100 420');
             clone.removeAttribute('style');
@@ -998,13 +1007,15 @@
 
         // Modal Aç/Kapat
         function toggleModal(modalId) {
-            document.getElementById(modalId).classList.toggle('hidden');
+            const m = document.getElementById(modalId);
+            if (m) m.classList.toggle('hidden');
         }
 
         // Toast Bildirim Gösterici
         function showToast(message) {
             const toast = document.getElementById('toast');
             const msg = document.getElementById('toastMsg');
+            if (!toast || !msg) return;
             msg.innerText = message;
             toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
             toast.classList.add('opacity-100', 'translate-y-0');
