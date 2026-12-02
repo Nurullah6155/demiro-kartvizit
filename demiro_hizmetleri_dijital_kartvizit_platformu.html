@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demiro Hizmetleri - Dijital Kartvizit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 25px;
+            padding: 20px 10px;
+            overflow-x: hidden;
+        }
+
+        /* ================= HAMDİ DEMİRO (ALTIN / SİYAH TEMA) ================= */
+        .gold-text {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 20%, #b38728 45%, #fbf5b7 70%, #aa771c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.4));
+            position: relative;
+            z-index: 50;
+            padding-top: 0.15em;
+            display: inline-block;
+        }
+
+        .gold-bg {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 45%, #aa771c 100%);
+        }
+
+        .gold-border {
+            border: 2px solid transparent;
+            background-image: linear-gradient(#050505, #050505), linear-gradient(135deg, #bf953f, #fcf6ba, #aa771c);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        @keyframes pulse-glow-gold {
+            0%, 100% {
+                filter: drop-shadow(0 0 8px rgba(191, 149, 63, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(252, 246, 186, 0.6));
+            }
+        }
+
+        .wow-logo-gold {
+            animation: pulse-glow-gold 4s infinite ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ================= NURULLAH DEMİRO (MAVİ / TURKUAZ TEMA) ================= */
+        .brand-text {
+            background: linear-gradient(90deg, #17375e 0%, #1e4e8c 35%, #0891b2 68%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.55));
+            position: relative;
+            z-index: 50;
+            padding-top: 0.15em;
+            display: inline-block;
+        }
+
+        .cyan-text {
+            background: linear-gradient(90deg, #17375e 0%, #1e4e8c 35%, #0891b2 68%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.45));
+            position: relative;
+            z-index: 50;
+            padding-top: 0.15em;
+            display: inline-block;
+        }
+
+        .cyan-bg {
+            background: linear-gradient(135deg, #0284c7 0%, #06b6d4 50%, #38bdf8 100%);
+        }
+
+        .silver-bg {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 50%, #64748b 100%);
+        }
+
+        .cyan-border {
+            border: 2px solid transparent;
+            background-image: linear-gradient(#0a0f18, #0a0f18), linear-gradient(135deg, #22d3ee, #94a3b8, #1e4e8c, #06b6d4);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        @keyframes pulse-glow-cyan {
+            0%, 100% {
+                filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.35)) drop-shadow(0 0 16px rgba(34, 211, 238, 0.2));
+            }
+            50% {
+                filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.65)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.35));
+            }
+        }
+
+        .wow-logo-cyan {
+            animation: pulse-glow-cyan 3.5s infinite ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ================= ORTAK 3D KARTVİZİT YAPISI ================= */
+        .card-container {
+            perspective: 1500px;
+            width: 550px;
+            height: 310px;
+            position: relative;
+            user-select: none;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            transform-origin: 50% 50%;
+            cursor: pointer;
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 30px !important;
+            box-sizing: border-box !important;
+            backface-visibility: hidden !important;
+            -webkit-backface-visibility: hidden !important;
+            border-radius: 35px;
+            overflow: hidden;
+        }
+
+        .card-front {
+            transform: rotateY(180deg);
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+        }
+
+        .card-back {
+            transform: rotateY(0deg);
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .hamdi-front-surface {
+            background: #050505;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+        }
+
+        .hamdi-back-surface {
+            background: radial-gradient(circle at center, #111111 0%, #000000 100%) !important;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+        }
+
+        .nurullah-front-surface {
+            background: #0a0f18;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4), 0 0 40px rgba(6, 182, 212, 0.1);
+        }
+
+        .nurullah-back-surface {
+            background: radial-gradient(circle at center, #111d2e 0%, #060910 100%) !important;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4), 0 0 40px rgba(6, 182, 212, 0.1);
+        }
+
+        /* Mobil Uyumlu Ölçeklendirme */
+        @media (max-width: 600px) {
+            body {
+                overflow-x: hidden;
+                padding: 12px 8px;
+                gap: 15px;
+            }
+
+            .card-container {
+                transform: scale(0.85);
+                transform-origin: center center;
+                margin-top: -15px;
+                margin-bottom: -15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-container {
+                transform: scale(0.66);
+                transform-origin: center center;
+                margin-top: -45px;
+                margin-bottom: -45px;
+            }
+
+            .no-print h2 {
+                font-size: 1.35rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .card-container {
+                transform: scale(0.56);
+                transform-origin: center center;
+                margin-top: -65px;
+                margin-bottom: -65px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ÜST GEÇİŞ ÇUBUĞU (TEK TIKLA KİŞİ DEĞİŞTİRME) -->
+    <div class="no-print flex items-center justify-between w-full max-w-[550px] px-2">
+        <span class="text-xs text-gray-500 font-bold uppercase tracking-wider">Demiro Hizmetleri</span>
+        
+        <!-- Hamdi aktifken gösterilen geçiş butonu -->
+        <button id="switchToNurullahBtn" onclick="switchProfile('nurullah')"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-700 hover:text-amber-600 transition-colors bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-300 shadow-sm cursor-pointer">
+            <span>⚡ Nurullah Demiro (Mühendislik &amp; Proje)</span>
+            <span>&rarr;</span>
+        </button>
+
+        <!-- Nurullah aktifken gösterilen geçiş butonu -->
+        <button id="switchToHamdiBtn" onclick="switchProfile('hamdi')"
+            class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-gray-700 hover:text-cyan-600 transition-colors bg-white px-3.5 py-1.5 rounded-full border border-gray-300 shadow-sm cursor-pointer">
+            <span>🔧 Hamdi Demiro (Elektrik &amp; Su)</span>
+            <span>&rarr;</span>
+        </button>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- BÖLÜM 1: HAMDİ DEMİRO (ELEKTRİK & SU - ALTIN / SİYAH)                                     -->
+    <!-- ========================================================================================= -->
+    <div id="profile-hamdi" class="w-full flex flex-col items-center gap-[25px]">
+        <div class="no-print text-center">
+            <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase tracking-tighter">DEMİRO ELEKTRİK &amp; SU</h2>
+            <p class="text-xs md:text-sm text-gray-500 mt-1 font-medium italic">Kartvizitin diğer yüzünü görmek için tasarıma dokunun.</p>
+        </div>
+
+        <!-- 3D KARTVİZİT (HAMDİ) -->
+        <div class="card-container" onclick="flipCard(this)">
+            <div class="card">
+                <!-- ARKA YÜZ (BİLGİLER) -->
+                <div class="card-front gold-border hamdi-front-surface" style="justify-content: flex-start !important; padding: 22px 30px 26px 30px !important;">
+                    <div class="flex justify-between items-start z-10 w-full">
+                        <div class="flex flex-col pt-7">
+                            <h1 class="text-[31px] font-black tracking-tighter gold-text leading-none uppercase">
+                                HAMDİ DEMİRO
+                            </h1>
+                            <div class="inline-flex flex-col self-start mt-2">
+                                <p class="gold-text text-[11.5px] uppercase tracking-[0.28em] font-bold leading-none">
+                                    Elektrik ve Su Tesisatı Ustası
+                                </p>
+                                <div class="w-full h-[2px] mt-3 rounded-full" style="background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%); box-shadow: 0 0 8px rgba(191,149,63,0.45);"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <div class="wow-logo-gold" style="width: 72px; height: 72px; position: relative; z-index: 10;">
+                                <svg viewBox="-155 -155 310 310" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="hamdi_backSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#e2e8f0"/>
+                                            <stop offset="35%" stop-color="#94a3b8"/>
+                                            <stop offset="65%" stop-color="#cbd5e1"/>
+                                            <stop offset="100%" stop-color="#64748b"/>
+                                        </linearGradient>
+                                        <linearGradient id="hamdi_backGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#bf953f"/>
+                                            <stop offset="25%" stop-color="#fcf6ba"/>
+                                            <stop offset="50%" stop-color="#b38728"/>
+                                            <stop offset="75%" stop-color="#fbf5b7"/>
+                                            <stop offset="100%" stop-color="#aa771c"/>
+                                        </linearGradient>
+                                        <filter id="hamdi_backShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                            <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.7"/>
+                                        </filter>
+                                    </defs>
+                                    <g filter="url(#hamdi_backShadow)">
+                                        <g fill="url(#hamdi_backSilver)" stroke="#1e293b" stroke-width="1.5">
+                                            <path d="M -112 -18 L -130 -22 L -126 -42 L -108 -39 A 112 112 0 0 1 -98 -61 L -113 -72 L -101 -89 L -86 -78 A 112 112 0 0 1 -68 -95 L -77 -111 L -59 -121 L -50 -105 A 112 112 0 0 1 -28 -113 L -31 -131 L -11 -134 L -8 -116 L -8 -92 A 92 92 0 0 0 -92 -18 Z"/>
+                                            <path d="M 112 18 L 130 22 L 126 42 L 108 39 A 112 112 0 0 1 98 61 L 113 72 L 101 89 L 86 78 A 112 112 0 0 1 68 95 L 77 111 L 59 121 L 50 105 A 112 112 0 0 1 28 113 L 31 131 L 11 134 L 8 116 L 8 92 A 92 92 0 0 0 92 18 Z"/>
+                                        </g>
+                                        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M 0 -92 L 0 -132" stroke="#b38728" stroke-width="5"/>
+                                            <circle cx="0" cy="-138" r="6" fill="#050505" stroke="#bf953f" stroke-width="3.5"/>
+                                            <path d="M 22 -102 L 42 -102 L 62 -82 L 62 -65" stroke="#b38728" stroke-width="4.5"/>
+                                            <circle cx="62" cy="-60" r="4.5" fill="#fcf6ba"/>
+                                            <path d="M 92 0 L 132 0" stroke="#bf953f" stroke-width="5"/>
+                                            <circle cx="138" cy="0" r="6" fill="#050505" stroke="#fcf6ba" stroke-width="3.5"/>
+                                            <path d="M 0 92 L 0 132" stroke="#bf953f" stroke-width="5"/>
+                                            <circle cx="0" cy="138" r="6" fill="#050505" stroke="#fcf6ba" stroke-width="3.5"/>
+                                            <path d="M -22 102 L -42 102 L -62 82 L -62 65" stroke="#b38728" stroke-width="4.5"/>
+                                            <path d="M -92 0 L -132 0" stroke="#78350f" stroke-width="5"/>
+                                            <circle cx="-138" cy="0" r="6" fill="#050505" stroke="#aa771c" stroke-width="3.5"/>
+                                        </g>
+                                        <path d="M -82 -15 A 83 83 0 0 1 -15 -82" fill="none" stroke="#b38728" stroke-width="6"/>
+                                        <path d="M 15 -82 A 83 83 0 0 1 82 -15" fill="none" stroke="#bf953f" stroke-width="6"/>
+                                        <path d="M 82 15 A 83 83 0 0 1 15 82" fill="none" stroke="#fcf6ba" stroke-width="6"/>
+                                        <path d="M -15 82 A 83 83 0 0 1 -82 15" fill="none" stroke="#aa771c" stroke-width="6"/>
+                                        <g>
+                                            <path d="M -52 -66 L -8 -66 C 18 -66 36 -56 47 -41 L 24 -22 C 16 -34 4 -40 -12 -40 L -26 -40 L -26 24 L -52 46 Z" fill="url(#hamdi_backSilver)" stroke="#050505" stroke-width="2"/>
+                                            <path d="M 59 -16 C 63 -7 65 2 65 12 C 65 52 34 74 -8 74 L -48 74 L -24 52 L -10 52 C 18 52 38 38 38 12 C 38 6 37 1 35 -4 Z" fill="url(#hamdi_backSilver)" stroke="#050505" stroke-width="2"/>
+                                        </g>
+                                        <g>
+                                            <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="#050505" stroke="#050505" stroke-width="10" stroke-linejoin="round"/>
+                                            <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="url(#hamdi_backGold)" stroke="#fcf6ba" stroke-width="1.5" stroke-linejoin="round"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="text-[13.5px] font-black gold-text tracking-[0.25em] uppercase leading-none mt-0.5">DEMİRO</span>
+                            <span class="text-[9px] font-bold text-gray-400 tracking-[0.2em] uppercase mt-1">ELEKTRİK</span>
+                        </div>
+                    </div>
+
+                    <div class="z-10 w-full mt-3.5">
+                        <div class="flex flex-col gap-y-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 gold-bg shadow-[0_0_8px_#bf953f] rounded-full"></div>
+                                <span class="text-[11px] text-gray-200 tracking-wide font-bold uppercase">Elektrik ve Su Tesisatı Kurulumu</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 gold-bg shadow-[0_0_8px_#bf953f] rounded-full"></div>
+                                <span class="text-[11px] text-gray-200 tracking-wide font-bold uppercase">Aydınlatma ve Pano İşleri</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 gold-bg shadow-[0_0_8px_#bf953f] rounded-full"></div>
+                                <span class="text-[11px] text-gray-200 tracking-wide font-bold uppercase">Tamirat &amp; Montaj İşleri</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-end z-10 w-full mt-auto">
+                        <div class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-black border-l-[3px] border-[#bf953f] pl-2.5 leading-relaxed">
+                            7/24 PROFESYONEL <br><span class="gold-text font-black">TEKNİK DESTEK</span>
+                        </div>
+                        <div class="text-right flex flex-col items-end">
+                            <a href="tel:05342791533" class="text-2xl font-black gold-text tracking-tighter leading-none mb-1">0534 279 15 33</a>
+                            <p class="text-[9px] text-gray-400 uppercase tracking-[0.15em] font-semibold text-right whitespace-nowrap leading-tight mt-0.5">
+                                Sefalı Mahallesi Kuşgölü Sokak<br>
+                                No: 55/1 Çarşamba / SAMSUN
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÖN YÜZ (BÜYÜK ALTIN LOGO) -->
+                <div class="card-back gold-border hamdi-back-surface" style="display: flex !important; flex-direction: column !important; justify-content: space-between !important; align-items: stretch !important; padding: 26px 28px !important;">
+                    <div style="display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; transform: translateY(4px);">
+                        <svg id="hamdiFullLogo" xmlns="http://www.w3.org/2000/svg" viewBox="55 60 935 300" width="100%" height="auto" style="max-height: 155px; margin: 0 auto; display: block;" overflow="visible">
+                            <defs>
+                                <linearGradient id="hamdi_metalSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e2e8f0" />
+                                    <stop offset="35%" stop-color="#94a3b8" />
+                                    <stop offset="65%" stop-color="#cbd5e1" />
+                                    <stop offset="100%" stop-color="#64748b" />
+                                </linearGradient>
+                                <linearGradient id="hamdi_electricGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#bf953f" />
+                                    <stop offset="25%" stop-color="#fcf6ba" />
+                                    <stop offset="50%" stop-color="#b38728" />
+                                    <stop offset="75%" stop-color="#fbf5b7" />
+                                    <stop offset="100%" stop-color="#aa771c" />
+                                </linearGradient>
+                                <linearGradient id="hamdi_textGoldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#bf953f" />
+                                    <stop offset="22%" stop-color="#fcf6ba" />
+                                    <stop offset="48%" stop-color="#b38728" />
+                                    <stop offset="75%" stop-color="#fbf5b7" />
+                                    <stop offset="100%" stop-color="#aa771c" />
+                                </linearGradient>
+                                <linearGradient id="hamdi_subTextGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#f8fafc" />
+                                    <stop offset="100%" stop-color="#94a3b8" />
+                                </linearGradient>
+                                <filter id="hamdi_dropShadow3D" x="-15%" y="-15%" width="130%" height="130%">
+                                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
+                                    <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.9"/>
+                                </filter>
+                            </defs>
+                            <g class="wow-logo-gold" transform="translate(210, 210)" filter="url(#hamdi_dropShadow3D)">
+                                <g fill="url(#hamdi_metalSilver)" stroke="#1e293b" stroke-width="1.5">
+                                    <path d="M -112 -18 L -130 -22 L -126 -42 L -108 -39 A 112 112 0 0 1 -98 -61 L -113 -72 L -101 -89 L -86 -78 A 112 112 0 0 1 -68 -95 L -77 -111 L -59 -121 L -50 -105 A 112 112 0 0 1 -28 -113 L -31 -131 L -11 -134 L -8 -116 L -8 -92 A 92 92 0 0 0 -92 -18 Z" />
+                                    <path d="M 112 18 L 130 22 L 126 42 L 108 39 A 112 112 0 0 1 98 61 L 113 72 L 101 89 L 86 78 A 112 112 0 0 1 68 95 L 77 111 L 59 121 L 50 105 A 112 112 0 0 1 28 113 L 31 131 L 11 134 L 8 116 L 8 92 A 92 92 0 0 0 92 18 Z" />
+                                </g>
+                                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M 0 -92 L 0 -132" stroke="#b38728" stroke-width="5"/>
+                                    <circle cx="0" cy="-138" r="6" fill="#050505" stroke="#bf953f" stroke-width="3.5"/>
+                                    <path d="M 22 -102 L 42 -102 L 62 -82 L 62 -65" stroke="#b38728" stroke-width="4.5"/>
+                                    <circle cx="62" cy="-60" r="4.5" fill="#fcf6ba"/>
+                                    <path d="M 92 0 L 132 0" stroke="#bf953f" stroke-width="5"/>
+                                    <circle cx="138" cy="0" r="6" fill="#050505" stroke="#fcf6ba" stroke-width="3.5"/>
+                                    <path d="M 0 92 L 0 132" stroke="#bf953f" stroke-width="5"/>
+                                    <circle cx="0" cy="138" r="6" fill="#050505" stroke="#fcf6ba" stroke-width="3.5"/>
+                                    <path d="M -22 102 L -42 102 L -62 82 L -62 65" stroke="#b38728" stroke-width="4.5"/>
+                                    <path d="M -92 0 L -132 0" stroke="#78350f" stroke-width="5"/>
+                                    <circle cx="-138" cy="0" r="6" fill="#050505" stroke="#aa771c" stroke-width="3.5"/>
+                                </g>
+                                <path d="M -82 -15 A 83 83 0 0 1 -15 -82" fill="none" stroke="#b38728" stroke-width="6"/>
+                                <path d="M 15 -82 A 83 83 0 0 1 82 -15" fill="none" stroke="#bf953f" stroke-width="6"/>
+                                <path d="M 82 15 A 83 83 0 0 1 15 82" fill="none" stroke="#fcf6ba" stroke-width="6"/>
+                                <path d="M -15 82 A 83 83 0 0 1 -82 15" fill="none" stroke="#aa771c" stroke-width="6"/>
+                                <g>
+                                    <path d="M -52 -66 L -8 -66 C 18 -66 36 -56 47 -41 L 24 -22 C 16 -34 4 -40 -12 -40 L -26 -40 L -26 24 L -52 46 Z" fill="url(#hamdi_metalSilver)" stroke="#050505" stroke-width="2"/>
+                                    <path d="M 59 -16 C 63 -7 65 2 65 12 C 65 52 34 74 -8 74 L -48 74 L -24 52 L -10 52 C 18 52 38 38 38 12 C 38 6 37 1 35 -4 Z" fill="url(#hamdi_metalSilver)" stroke="#050505" stroke-width="2"/>
+                                </g>
+                                <g>
+                                    <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="#050505" stroke="#050505" stroke-width="10" stroke-linejoin="round"/>
+                                    <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="url(#hamdi_electricGold)" stroke="#fcf6ba" stroke-width="1.5" stroke-linejoin="round"/>
+                                </g>
+                            </g>
+                            <g transform="translate(380, 225)" filter="url(#hamdi_dropShadow3D)">
+                                <text x="0" y="0" font-family="'Montserrat', sans-serif" font-weight="800" font-size="112" letter-spacing="4" fill="url(#hamdi_textGoldGradient)">
+                                    DEMİRO
+                                </text>
+                                <text x="4" y="48" font-family="'Montserrat', sans-serif" font-weight="600" font-size="33" letter-spacing="5.5" fill="url(#hamdi_subTextGradient)">
+                                    ELEKTRİK &amp; SU
+                                </text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <div style="height: 1px; background: linear-gradient(to right, transparent, #bf953f, #fcf6ba, #aa771c, transparent); opacity: 0.45; margin-bottom: 10px;"></div>
+                        <p style="font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 9px; letter-spacing: 0.45em; color: #9ca3af; text-transform: uppercase; text-align: center;">
+                            USTALIK YENİ NESİL İMZASI
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUTONLAR (HAMDİ) -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-1 max-w-xl">
+            <a href="tel:05342791533"
+                class="bg-gray-900 text-[#fcf6ba] border border-[#bf953f]/50 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-phone text-emerald-400"></i>
+                <span>HEMEN ARA</span>
+            </a>
+
+            <a href="https://wa.me/905342791533?text=Merhaba%20Hamdi%20Usta,%20Demiro%20Elektrik%20%26%20Su%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                target="_blank" rel="noopener noreferrer"
+                class="bg-gray-900 text-green-400 border border-green-500/40 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WHATSAPP</span>
+            </a>
+
+            <button onclick="downloadVCard('hamdi')"
+                class="bg-gray-900 text-[#fcf6ba] border border-[#bf953f]/50 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-address-card text-[#bf953f]"></i>
+                <span>REHBERE KAYDET</span>
+            </button>
+
+            <button onclick="toggleModal('servicesModalHamdi')"
+                class="bg-gray-900 text-gray-200 border border-gray-700 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-[#bf953f]"></i>
+                <span>HİZMET DETAYLARI</span>
+            </button>
+
+            <button onclick="shareCard('hamdi')"
+                class="bg-gray-800 text-[#fcf6ba] border-2 border-[#bf953f] px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-share-nodes text-[#bf953f]"></i>
+                <span>PAYLAŞ</span>
+            </button>
+
+            <button onclick="downloadLogoSVG('hamdiFullLogo', 'Demiro_Elektrik_Su_Logo.svg')"
+                class="bg-gray-900 text-[#fcf6ba] border border-[#bf953f]/50 px-6 py-3 rounded-full font-semibold hover:text-white shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-download text-[#bf953f]"></i>
+                <span>LOGOYU İNDİR (.SVG)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- BÖLÜM 2: NURULLAH DEMİRO (MÜHENDİSLİK & PROJE - MAVİ / TURKUAZ)                            -->
+    <!-- ========================================================================================= -->
+    <div id="profile-nurullah" class="hidden w-full flex flex-col items-center gap-[25px]">
+        <div class="no-print text-center">
+            <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase tracking-tighter">DEMİRO ELEKTRİK VE MÜHENDİSLİK</h2>
+            <p class="text-xs md:text-sm text-gray-500 mt-1 font-medium italic">Kartvizitin diğer yüzünü görmek için tasarıma dokunun.</p>
+        </div>
+
+        <!-- 3D KARTVİZİT (NURULLAH) -->
+        <div class="card-container" onclick="flipCard(this)">
+            <div class="card">
+                <!-- ARKA YÜZ (BİLGİLER) -->
+                <div class="card-front cyan-border nurullah-front-surface" style="justify-content: flex-start !important; padding: 22px 30px 26px 30px !important;">
+                    <div class="flex justify-between items-start z-10 w-full">
+                        <div class="flex flex-col pt-7">
+                            <h1 class="text-[31px] font-black tracking-tighter brand-text leading-none uppercase">
+                                NURULLAH DEMİRO
+                            </h1>
+                            <div class="inline-flex flex-col self-start mt-2">
+                                <p class="cyan-text text-[11.5px] uppercase tracking-[0.28em] font-bold leading-none">
+                                    Elektrik - Elektronik Mühendisi
+                                </p>
+                                <div class="w-full h-[2px] mt-3 rounded-full" style="background: linear-gradient(90deg, #17375e 0%, #1e4e8c 35%, #0891b2 68%, #22d3ee 100%); box-shadow: 0 0 8px rgba(34,211,238,0.4);"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <div class="wow-logo-cyan" style="width: 72px; height: 72px; position: relative; z-index: 10;">
+                                <svg viewBox="-155 -155 310 310" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="front_metalSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#e2e8f0"/>
+                                            <stop offset="35%" stop-color="#94a3b8"/>
+                                            <stop offset="65%" stop-color="#cbd5e1"/>
+                                            <stop offset="100%" stop-color="#64748b"/>
+                                        </linearGradient>
+                                        <linearGradient id="front_electricCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#0284c7"/>
+                                            <stop offset="50%" stop-color="#06b6d4"/>
+                                            <stop offset="100%" stop-color="#38bdf8"/>
+                                        </linearGradient>
+                                        <filter id="front_shadow" x="-20%" y="-20%" width="140%" height="140%">
+                                            <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.65"/>
+                                        </filter>
+                                    </defs>
+                                    <g filter="url(#front_shadow)">
+                                        <g fill="url(#front_metalSilver)" stroke="#1e293b" stroke-width="1.5">
+                                            <path d="M -112 -18 L -130 -22 L -126 -42 L -108 -39 A 112 112 0 0 1 -98 -61 L -113 -72 L -101 -89 L -86 -78 A 112 112 0 0 1 -68 -95 L -77 -111 L -59 -121 L -50 -105 A 112 112 0 0 1 -28 -113 L -31 -131 L -11 -134 L -8 -116 L -8 -92 A 92 92 0 0 0 -92 -18 Z"/>
+                                            <path d="M 112 18 L 130 22 L 126 42 L 108 39 A 112 112 0 0 1 98 61 L 113 72 L 101 89 L 86 78 A 112 112 0 0 1 68 95 L 77 111 L 59 121 L 50 105 A 112 112 0 0 1 28 113 L 31 131 L 11 134 L 8 116 L 8 92 A 92 92 0 0 0 92 18 Z"/>
+                                        </g>
+                                        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M 0 -92 L 0 -132" stroke="#1e4e8c" stroke-width="5"/>
+                                            <circle cx="0" cy="-138" r="6" fill="#0f172a" stroke="#1e4e8c" stroke-width="3.5"/>
+                                            <path d="M 22 -102 L 42 -102 L 62 -82 L 62 -65" stroke="#1e4e8c" stroke-width="4.5"/>
+                                            <circle cx="62" cy="-60" r="4.5" fill="#38bdf8"/>
+                                            <path d="M 92 0 L 132 0" stroke="#06b6d4" stroke-width="5"/>
+                                            <circle cx="138" cy="0" r="6" fill="#0f172a" stroke="#06b6d4" stroke-width="3.5"/>
+                                            <path d="M 0 92 L 0 132" stroke="#06b6d4" stroke-width="5"/>
+                                            <circle cx="0" cy="138" r="6" fill="#0f172a" stroke="#06b6d4" stroke-width="3.5"/>
+                                            <path d="M -22 102 L -42 102 L -62 82 L -62 65" stroke="#1e4e8c" stroke-width="4.5"/>
+                                            <path d="M -92 0 L -132 0" stroke="#334155" stroke-width="5"/>
+                                            <circle cx="-138" cy="0" r="6" fill="#0f172a" stroke="#475569" stroke-width="3.5"/>
+                                        </g>
+                                        <path d="M -82 -15 A 83 83 0 0 1 -15 -82" fill="none" stroke="#1e4e8c" stroke-width="6"/>
+                                        <path d="M 15 -82 A 83 83 0 0 1 82 -15" fill="none" stroke="#1e4e8c" stroke-width="6"/>
+                                        <path d="M 82 15 A 83 83 0 0 1 15 82" fill="none" stroke="#06b6d4" stroke-width="6"/>
+                                        <path d="M -15 82 A 83 83 0 0 1 -82 15" fill="none" stroke="#0284c7" stroke-width="6"/>
+                                        <g>
+                                            <path d="M -52 -66 L -8 -66 C 18 -66 36 -56 47 -41 L 24 -22 C 16 -34 4 -40 -12 -40 L -26 -40 L -26 24 L -52 46 Z" fill="url(#front_metalSilver)" stroke="#0f172a" stroke-width="2"/>
+                                            <path d="M 59 -16 C 63 -7 65 2 65 12 C 65 52 34 74 -8 74 L -48 74 L -24 52 L -10 52 C 18 52 38 38 38 12 C 38 6 37 1 35 -4 Z" fill="url(#front_metalSilver)" stroke="#0f172a" stroke-width="2"/>
+                                        </g>
+                                        <g>
+                                            <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="#0f172a" stroke="#0f172a" stroke-width="10" stroke-linejoin="round"/>
+                                            <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="url(#front_electricCyan)" stroke="#7dd3fc" stroke-width="1.5" stroke-linejoin="round"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="text-[13.5px] font-black cyan-text tracking-[0.25em] uppercase leading-none mt-0.5" style="position: relative; z-index: 50;">DEMİRO</span>
+                            <span class="text-[9px] font-bold text-gray-400 tracking-[0.2em] uppercase mt-1">MÜHENDİSLİK</span>
+                        </div>
+                    </div>
+
+                    <div class="z-10 w-full mt-3.5">
+                        <div class="flex flex-col gap-y-1.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 cyan-bg shadow-[0_0_8px_#06b6d4] rounded-full flex-shrink-0"></div>
+                                <span class="text-[11px] text-gray-200 tracking-wide font-bold uppercase truncate">Elektrik Proje ve Ruhsat Çizimi</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 silver-bg shadow-[0_0_8px_#cbd5e1] rounded-full flex-shrink-0"></div>
+                                <span class="text-[11px] text-gray-200 tracking-wide font-bold uppercase truncate">TEDAŞ / Dağıtım Şirketi Abonelik Takip İşleri</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 cyan-bg shadow-[0_0_8px_#06b6d4] rounded-full flex-shrink-0"></div>
+                                <span class="text-[11px] text-gray-200 tracking-wide font-bold uppercase truncate">Topraklama Ölçüm ve Raporlama</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-1.5 h-1.5 silver-bg shadow-[0_0_8px_#cbd5e1] rounded-full flex-shrink-0"></div>
+                                <span class="text-[11px] text-gray-200 tracking-wide font-bold uppercase truncate">Elektrik Tesisatı ve Teknik Danışmanlık</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-end z-10 w-full mt-3.5">
+                        <div class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-black border-l-[3px] border-[#06b6d4] pl-2.5 leading-relaxed">
+                            YETKİLİ MÜHENDİSLİK &amp; <br><span class="cyan-text font-black">TEKNİK DANIŞMANLIK</span>
+                        </div>
+                        <div class="text-right flex flex-col items-end">
+                            <a href="tel:05457639371" class="text-2xl font-black cyan-text tracking-tighter leading-none mb-1 hover:brightness-125 transition-all">
+                                0545 763 93 71
+                            </a>
+                            <p class="text-[9px] text-gray-400 uppercase tracking-[0.15em] font-semibold text-right whitespace-nowrap leading-tight mt-0.5">
+                                Sefalı Mahallesi Kuşgölü Sokak<br>
+                                No: 55/1 Çarşamba / SAMSUN
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ÖN YÜZ (BÜYÜK MAVİ LOGO) -->
+                <div class="card-back cyan-border nurullah-back-surface" style="display: flex !important; flex-direction: column !important; justify-content: space-between !important; align-items: stretch !important; padding: 26px 28px !important;">
+                    <div style="display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; transform: translateY(4px);">
+                        <svg id="nurullahFullLogo" xmlns="http://www.w3.org/2000/svg" viewBox="62 68 855 284" width="100%" height="auto" style="max-height: 175px; margin: 0 auto; display: block;" overflow="visible">
+                            <defs>
+                                <linearGradient id="metalSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e2e8f0" />
+                                    <stop offset="35%" stop-color="#94a3b8" />
+                                    <stop offset="65%" stop-color="#cbd5e1" />
+                                    <stop offset="100%" stop-color="#64748b" />
+                                </linearGradient>
+                                <linearGradient id="electricCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#0284c7" />
+                                    <stop offset="50%" stop-color="#06b6d4" />
+                                    <stop offset="100%" stop-color="#38bdf8" />
+                                </linearGradient>
+                                <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#17375e" />
+                                    <stop offset="35%" stop-color="#1e4e8c" />
+                                    <stop offset="68%" stop-color="#0891b2" />
+                                    <stop offset="100%" stop-color="#22d3ee" />
+                                </linearGradient>
+                                <linearGradient id="subTextGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#f8fafc" />
+                                    <stop offset="100%" stop-color="#94a3b8" />
+                                </linearGradient>
+                                <filter id="dropShadow3D" x="-15%" y="-15%" width="130%" height="130%">
+                                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.75"/>
+                                    <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.85"/>
+                                </filter>
+                            </defs>
+                            <g class="wow-logo-cyan" transform="translate(210, 210)" filter="url(#dropShadow3D)">
+                                <g fill="url(#metalSilver)" stroke="#1e293b" stroke-width="1.5">
+                                    <path d="M -112 -18 L -130 -22 L -126 -42 L -108 -39 A 112 112 0 0 1 -98 -61 L -113 -72 L -101 -89 L -86 -78 A 112 112 0 0 1 -68 -95 L -77 -111 L -59 -121 L -50 -105 A 112 112 0 0 1 -28 -113 L -31 -131 L -11 -134 L -8 -116 L -8 -92 A 92 92 0 0 0 -92 -18 Z" />
+                                    <path d="M 112 18 L 130 22 L 126 42 L 108 39 A 112 112 0 0 1 98 61 L 113 72 L 101 89 L 86 78 A 112 112 0 0 1 68 95 L 77 111 L 59 121 L 50 105 A 112 112 0 0 1 28 113 L 31 131 L 11 134 L 8 116 L 8 92 A 92 92 0 0 0 92 18 Z" />
+                                </g>
+                                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M 0 -92 L 0 -132" stroke="#1e4e8c" stroke-width="5"/>
+                                    <circle cx="0" cy="-138" r="6" fill="#0f172a" stroke="#1e4e8c" stroke-width="3.5"/>
+                                    <path d="M 22 -102 L 42 -102 L 62 -82 L 62 -65" stroke="#1e4e8c" stroke-width="4.5"/>
+                                    <circle cx="62" cy="-60" r="4.5" fill="#38bdf8"/>
+                                    <path d="M 92 0 L 132 0" stroke="#06b6d4" stroke-width="5"/>
+                                    <circle cx="138" cy="0" r="6" fill="#0f172a" stroke="#06b6d4" stroke-width="3.5"/>
+                                    <path d="M 0 92 L 0 132" stroke="#06b6d4" stroke-width="5"/>
+                                    <circle cx="0" cy="138" r="6" fill="#0f172a" stroke="#06b6d4" stroke-width="3.5"/>
+                                    <path d="M -22 102 L -42 102 L -62 82 L -62 65" stroke="#1e4e8c" stroke-width="4.5"/>
+                                    <path d="M -92 0 L -132 0" stroke="#334155" stroke-width="5"/>
+                                    <circle cx="-138" cy="0" r="6" fill="#0f172a" stroke="#475569" stroke-width="3.5"/>
+                                </g>
+                                <path d="M -82 -15 A 83 83 0 0 1 -15 -82" fill="none" stroke="#1e4e8c" stroke-width="6"/>
+                                <path d="M 15 -82 A 83 83 0 0 1 82 -15" fill="none" stroke="#1e4e8c" stroke-width="6"/>
+                                <path d="M 82 15 A 83 83 0 0 1 15 82" fill="none" stroke="#06b6d4" stroke-width="6"/>
+                                <path d="M -15 82 A 83 83 0 0 1 -82 15" fill="none" stroke="#0284c7" stroke-width="6"/>
+                                <g>
+                                    <path d="M -52 -66 L -8 -66 C 18 -66 36 -56 47 -41 L 24 -22 C 16 -34 4 -40 -12 -40 L -26 -40 L -26 24 L -52 46 Z" fill="url(#metalSilver)" stroke="#0f172a" stroke-width="2"/>
+                                    <path d="M 59 -16 C 63 -7 65 2 65 12 C 65 52 34 74 -8 74 L -48 74 L -24 52 L -10 52 C 18 52 38 38 38 12 C 38 6 37 1 35 -4 Z" fill="url(#metalSilver)" stroke="#0f172a" stroke-width="2"/>
+                                </g>
+                                <g>
+                                    <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="#0f172a" stroke="#0f172a" stroke-width="10" stroke-linejoin="round"/>
+                                    <polygon points="108,-112 12,-18 32,-14 -102,106 -14,14 -34,10" fill="url(#electricCyan)" stroke="#7dd3fc" stroke-width="1.5" stroke-linejoin="round"/>
+                                </g>
+                            </g>
+                            <g transform="translate(380, 225)" filter="url(#dropShadow3D)">
+                                <text x="0" y="0" font-family="'Montserrat', sans-serif" font-weight="800" font-size="112" letter-spacing="4" fill="url(#textGradient)">
+                                    DEMİRO
+                                </text>
+                                <text x="4" y="48" font-family="'Montserrat', sans-serif" font-weight="600" font-size="31.5" letter-spacing="2.8" fill="url(#subTextGradient)">
+                                    ELEKTRİK ve MÜHENDİSLİK
+                                </text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <div style="height: 1px; background: linear-gradient(to right, transparent, #06b6d4, #94a3b8, transparent); opacity: 0.45; margin-bottom: 10px;"></div>
+                        <p style="font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 9px; letter-spacing: 0.45em; color: #64748b; text-transform: uppercase; text-align: center;">
+                            GÜVENLİ ENERJİ &bull; YENİLİKÇİ MÜHENDİSLİK
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUTONLAR (NURULLAH) -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-1 max-w-xl">
+            <a href="tel:05457639371"
+                class="bg-gray-900 text-cyan-300 border border-cyan-500/40 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-phone text-emerald-400"></i>
+                <span>HEMEN ARA</span>
+            </a>
+
+            <a href="https://wa.me/905457639371?text=Merhaba%20Nurullah%20Bey,%20Demiro%20Elektrik%20ve%20M%C3%BChendislik%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                target="_blank" rel="noopener noreferrer"
+                class="bg-gray-900 text-green-400 border border-green-500/40 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>WHATSAPP</span>
+            </a>
+
+            <button onclick="downloadVCard('nurullah')"
+                class="bg-gray-900 text-cyan-200 border border-cyan-600/50 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-address-card text-cyan-400"></i>
+                <span>REHBERE KAYDET</span>
+            </button>
+
+            <button onclick="toggleModal('servicesModalNurullah')"
+                class="bg-gray-900 text-gray-200 border border-gray-700 px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-cyan-400"></i>
+                <span>HİZMET DETAYLARI</span>
+            </button>
+
+            <button onclick="shareCard('nurullah')"
+                class="bg-gray-800 text-[#cbd5e1] border-2 border-[#06b6d4] px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-share-nodes text-cyan-400"></i>
+                <span>PAYLAŞ</span>
+            </button>
+
+            <button onclick="downloadLogoSVG('nurullahFullLogo', 'Demiro_Elektrik_Muhendislik_Logo.svg')"
+                class="bg-gray-900 text-cyan-300 border border-cyan-500/50 px-6 py-3 rounded-full font-semibold hover:text-white shadow-md hover:scale-105 active:scale-95 transition-all text-xs tracking-wider uppercase inline-flex items-center gap-2">
+                <i class="fa-solid fa-download text-cyan-400"></i>
+                <span>LOGOYU İNDİR (.SVG)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- HİZMET DETAYLARI MODAL: HAMDİ DEMİRO -->
+    <div id="servicesModalHamdi" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-[#0a0a0a] border-2 border-[#bf953f]/70 rounded-3xl p-6 max-w-lg w-full max-h-[85vh] overflow-y-auto text-left relative shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-3 mb-4">
+                <div>
+                    <h3 class="text-base font-black gold-text uppercase">Demiro Elektrik &amp; Su</h3>
+                    <p class="text-xs text-gray-400 font-semibold mt-0.5">Hamdi Demiro • Elektrik ve Su Tesisatı Ustası</p>
+                </div>
+                <button onclick="toggleModal('servicesModalHamdi')" class="text-gray-400 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3.5 text-xs text-gray-300">
+                <div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800">
+                    <h4 class="font-bold text-[#fcf6ba] text-sm mb-1">1. Elektrik ve Su Tesisatı Kurulumu</h4>
+                    <p class="text-gray-400 text-[11px] leading-relaxed">
+                        Konut, iş yeri ve binalar için sıfırdan komple elektrik tesisatı ve temiz/pis su sıhhi tesisat kurulumu, anahtar teslim kablolama ve borulama uygulamaları.
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800">
+                    <h4 class="font-bold text-[#fcf6ba] text-sm mb-1">2. Aydınlatma ve Pano İşleri</h4>
+                    <p class="text-gray-400 text-[11px] leading-relaxed">
+                        Sigorta kutusu ve elektrik panosu montajı, kaçak akım rölesi kurulumu, iç ve dış mekan LED aydınlatma, avize ve spot sistemleri uygulamaları.
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800">
+                    <h4 class="font-bold text-[#fcf6ba] text-sm mb-1">3. Tamirat &amp; Montaj İşleri</h4>
+                    <p class="text-gray-400 text-[11px] leading-relaxed">
+                        7/24 elektrik arıza tespiti, su kaçağı ve musluk/batarya tamiratı, şofben, kombi bağlantıları, priz/anahtar değişimi ve her türlü teknik montaj hizmeti.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-5 pt-3 border-t border-gray-800 flex justify-end">
+                <a href="tel:05342791533" class="gold-bg text-black font-extrabold text-xs px-6 py-2.5 rounded-full inline-flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Hemen Ara &amp; Destek Al</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HİZMET DETAYLARI MODAL: NURULLAH DEMİRO -->
+    <div id="servicesModalNurullah" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-[#0b1320] border-2 border-cyan-500/60 rounded-3xl p-6 max-w-lg w-full max-h-[85vh] overflow-y-auto text-left relative shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-3 mb-4">
+                <div>
+                    <h3 class="text-base font-black cyan-text uppercase">Demiro Elektrik ve Mühendislik</h3>
+                    <p class="text-xs text-gray-400 font-semibold mt-0.5">Nurullah Demiro • Elektrik-Elektronik Mühendisi</p>
+                </div>
+                <button onclick="toggleModal('servicesModalNurullah')" class="text-gray-400 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3.5 text-xs text-gray-300">
+                <div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800">
+                    <h4 class="font-bold text-cyan-400 text-sm mb-1">1. Elektrik Proje ve Ruhsat Çizimi</h4>
+                    <p class="text-gray-400 text-[11px] leading-relaxed">
+                        Konut, villa, ticari ve sanayi yapıları mimari ruhsat elektrik tesisat projeleri. Kuvvetli ve zayıf akım (aydınlatma, priz, yangın algılama, kamera, data, seslendirme), pano tek hat şemaları, EMO ve belediye onay süreçleri.
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800">
+                    <h4 class="font-bold text-slate-200 text-sm mb-1">2. TEDAŞ / Dağıtım Şirketi Abonelik Takip İşleri</h4>
+                    <p class="text-gray-400 text-[11px] leading-relaxed">
+                        TEDAŞ ve bölge dağıtım şirketi (YEDAŞ vb.) yeni bağlantı başvuruları, enerji müsaadesi alımı, şantiye (geçici) elektriği dosyası, güç artırımı/tenzili, sayaç ayrımı ve abonelik süreçlerinin takibi.
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800">
+                    <h4 class="font-bold text-cyan-400 text-sm mb-1">3. Topraklama Ölçüm ve Raporlama</h4>
+                    <p class="text-gray-400 text-[11px] leading-relaxed">
+                        Yetkili mühendis onaylı topraklama direnci ölçümü, iç tesisat denetim ve uygunluk kontrolü, fen adamı/mühendislik periyodik kontrol raporları ve paratoner ölçümleri.
+                    </p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-gray-900/90 border border-gray-800">
+                    <h4 class="font-bold text-slate-200 text-sm mb-1">4. Elektrik Tesisatı ve Teknik Danışmanlık</h4>
+                    <p class="text-gray-400 text-[11px] leading-relaxed">
+                        Elektrik tesisatı uygulama ve kontrolü, teknik danışmanlık, saha ve şantiye süreçlerinde teknik müşavirlik ve mühendislik çözümleri.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-5 pt-3 border-t border-gray-800 flex justify-end">
+                <a href="tel:05457639371" class="cyan-bg text-black font-extrabold text-xs px-6 py-2.5 rounded-full inline-flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Hemen Bilgi &amp; Teklif Al</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST MESAJI -->
+    <div id="toast" class="fixed bottom-6 bg-black text-white border border-gray-600 font-extrabold text-xs px-6 py-3 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">İşlem başarılı!</span>
+    </div>
+
+    <!-- AKILLI PROFIL VE URL YÖNETİMİ -->
+    <script>
+        let currentProfile = 'hamdi';
+
+        // Sayfa açılışında URL parametresine (?kisi=nurullah veya ?kisi=hamdi / #nurullah) göre doğru kişiyi aç
+        function initProfileFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const kisiParam = (urlParams.get('kisi') || urlParams.get('p') || window.location.hash.replace('#', '')).toLowerCase();
+
+            if (kisiParam === 'nurullah' || kisiParam === 'muhendis') {
+                switchProfile('nurullah', false);
+            } else {
+                switchProfile('hamdi', false);
+            }
+        }
+
+        // Profil değiştirme ve tarayıcı adres çubuğunu güncelleme
+        function switchProfile(profile, updateURL = true) {
+            currentProfile = profile;
+            const hamdiSection = document.getElementById('profile-hamdi');
+            const nurullahSection = document.getElementById('profile-nurullah');
+            const toNurullahBtn = document.getElementById('switchToNurullahBtn');
+            const toHamdiBtn = document.getElementById('switchToHamdiBtn');
+            const toast = document.getElementById('toast');
+
+            if (profile === 'nurullah') {
+                hamdiSection.classList.add('hidden');
+                nurullahSection.classList.remove('hidden');
+                toNurullahBtn.classList.add('hidden');
+                toHamdiBtn.classList.remove('hidden');
+                document.title = 'Demiro Elektrik ve Mühendislik - Nurullah Demiro';
+                toast.className = 'fixed bottom-6 bg-black text-cyan-300 border border-cyan-400 font-extrabold text-xs px-6 py-3 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-2';
+            } else {
+                nurullahSection.classList.add('hidden');
+                hamdiSection.classList.remove('hidden');
+                toHamdiBtn.classList.add('hidden');
+                toNurullahBtn.classList.remove('hidden');
+                document.title = 'Demiro Elektrik & Su - Hamdi Demiro';
+                toast.className = 'fixed bottom-6 bg-black text-[#fcf6ba] border border-[#bf953f] font-extrabold text-xs px-6 py-3 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-2';
+            }
+
+            // URL'yi sayfa yenilenmeden güncelle (Böylece adres çubuğundaki link doğrudan o kişiye ait olur)
+            if (updateURL && window.history && window.history.replaceState) {
+                try {
+                    const newUrl = new URL(window.location.href);
+                    newUrl.searchParams.set('kisi', profile);
+                    window.history.replaceState({}, '', newUrl.toString());
+                } catch (e) {
+                    // file:// protokolünde sessizce geç
+                }
+            }
+        }
+
+        // 3D Kart Çevirme
+        function flipCard(container) {
+            const card = container.querySelector('.card');
+            card.style.transform = card.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+        }
+
+        // Vektörel Logo İndirme
+        function downloadLogoSVG(svgId, filename) {
+            const svgElement = document.getElementById(svgId);
+            const clone = svgElement.cloneNode(true);
+            clone.setAttribute('viewBox', '0 0 1100 420');
+            clone.removeAttribute('style');
+            
+            const serializer = new XMLSerializer();
+            let source = serializer.serializeToString(clone);
+            if (!source.match(/^<\?xml/)) {
+                source = '<?xml version="1.0" standalone="no"?>\r\n' + source;
+            }
+            
+            const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            showToast('Vektörel logo (.SVG) indirildi!');
+        }
+
+        // Kişiye Özel Link ile Paylaşım
+        function shareCard(profile) {
+            let shareUrl = window.location.href.split('?')[0].split('#')[0] + '?kisi=' + profile;
+            const shareTitle = profile === 'nurullah'
+                ? 'Demiro Elektrik ve Mühendislik - Nurullah Demiro'
+                : 'Demiro Elektrik & Su - Hamdi Demiro';
+            const shareText = profile === 'nurullah'
+                ? 'Nurullah Demiro | Elektrik-Elektronik Mühendisi İletişim Bilgileri'
+                : 'Hamdi Demiro | Elektrik ve Su Tesisatı Ustası İletişim Bilgileri';
+
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle,
+                    text: shareText,
+                    url: shareUrl
+                }).catch((error) => console.log('Paylaşım hatası', error));
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = shareUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast((profile === 'nurullah' ? 'Nurullah Demiro' : 'Hamdi Demiro') + ' özel bağlantısı kopyalandı!');
+            }
+        }
+
+        // Rehbere Kaydet (.vcf)
+        function downloadVCard(profile) {
+            let vCardContent = '';
+            let fileName = '';
+
+            if (profile === 'nurullah') {
+                fileName = 'Nurullah_Demiro_Muhendislik.vcf';
+                vCardContent = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'N:Demiro;Nurullah;;;',
+                    'FN:Nurullah Demiro',
+                    'ORG:Demiro Elektrik ve Mühendislik',
+                    'TITLE:Elektrik-Elektronik Mühendisi',
+                    'TEL;TYPE=CELL,VOICE:+905457639371',
+                    'ADR;TYPE=WORK:;;Sefalı Mah. Kuşgölü Sok. No: 55/1;Çarşamba;Samsun;;Türkiye',
+                    'NOTE:Elektrik Proje ve Ruhsat Çizimi, TEDAŞ / Dağıtım Şirketi Abonelik Takip İşleri, Topraklama Ölçüm ve Raporlama, Elektrik Tesisatı ve Teknik Danışmanlık',
+                    'URL:' + window.location.href.split('?')[0] + '?kisi=nurullah',
+                    'END:VCARD'
+                ].join('\r\n');
+            } else {
+                fileName = 'Hamdi_Demiro_Elektrik_Su.vcf';
+                vCardContent = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'N:Demiro;Hamdi;;;',
+                    'FN:Hamdi Demiro',
+                    'ORG:Demiro Elektrik & Su',
+                    'TITLE:Elektrik ve Su Tesisatı Ustası',
+                    'TEL;TYPE=CELL,VOICE:+905342791533',
+                    'ADR;TYPE=WORK:;;Sefalı Mah. Kuşgölü Sok. No: 55/1;Çarşamba;Samsun;;Türkiye',
+                    'NOTE:Elektrik ve Su Tesisatı Kurulumu, Aydınlatma ve Pano İşleri, Tamirat & Montaj İşleri',
+                    'URL:' + window.location.href.split('?')[0] + '?kisi=hamdi',
+                    'END:VCARD'
+                ].join('\r\n');
+            }
+
+            const blob = new Blob([vCardContent], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Rehbere ekleme kartı (.vcf) indirildi!');
+        }
+
+        // Modal Aç/Kapat
+        function toggleModal(modalId) {
+            document.getElementById(modalId).classList.toggle('hidden');
+        }
+
+        // Toast Bildirim Gösterici
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toastMsg');
+            msg.innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+
+        // Dışına tıklayınca modalları kapat
+        window.onclick = function(event) {
+            const modalHamdi = document.getElementById('servicesModalHamdi');
+            const modalNurullah = document.getElementById('servicesModalNurullah');
+            if (event.target === modalHamdi) modalHamdi.classList.add('hidden');
+            if (event.target === modalNurullah) modalNurullah.classList.add('hidden');
+        };
+
+        // Sayfa yüklendiğinde URL parametresini kontrol et
+        window.addEventListener('DOMContentLoaded', initProfileFromURL);
+    </script>
+</body>
+
+</html>
